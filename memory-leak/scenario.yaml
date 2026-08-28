@@ -1,0 +1,31 @@
+name: memory-leak
+title: The Two-Minute Restart
+summary: The API container dies and restarts in waves while traffic is on.
+brief:
+  problem: |
+    During load generation the API container dies and comes back every couple
+    of minutes. Tracking and catalog calls fail in waves. Traffic is already on.
+  outcome: |
+    GET /health returns 200 and GET /api/v1/items returns 200 with a JSON list.
+    POST /api/v1/track remains usable. The API stays up under load.
+images:
+  - python:3.11-slim
+  - grafana/k6:latest
+workspace:
+  copy:
+    - app/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-memory-leak
+health:
+  service: api
+ports:
+  - 18084
+verify:
+  base_url: http://127.0.0.1:18084
+  timeout_sec: 90
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
