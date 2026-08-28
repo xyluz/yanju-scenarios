@@ -1,7 +1,8 @@
 services:
   api:
     build: ./app
-    mem_limit: 32m
+    mem_limit: 128m
+    restart: unless-stopped
     ports:
       - "18084:8000"
     healthcheck:

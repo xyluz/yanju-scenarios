@@ -31,7 +31,7 @@ def _post(path: str, timeout: float = 10.0):
 
 
 def test_track_then_health_and_items() -> None:
-    for _ in range(200):
+    for _ in range(400):
         with _post("/api/v1/track") as response:
             assert response.status == 200
     with _get("/health") as response:

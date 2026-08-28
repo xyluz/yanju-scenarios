@@ -13,7 +13,7 @@ pool: asyncpg.Pool | None = None
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global pool
-    pool = await asyncpg.create_pool(DATABASE_URL, min_size=1, max_size=20)
+    pool = await asyncpg.create_pool(DATABASE_URL, min_size=1, max_size=50)
     async with pool.acquire() as conn:
         await conn.execute(
             "CREATE TABLE IF NOT EXISTS items (id int PRIMARY KEY, name text)"

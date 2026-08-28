@@ -25,10 +25,10 @@ def seed() -> None:
         count = conn.execute("SELECT count(*) FROM order_items").fetchone()[0]
         if count:
             return
-        rows = [(i, (i % 50) + 1, (i % 7) + 1) for i in range(1, 10001)]
-        conn.executemany(
-            "INSERT INTO order_items (id, product_id, qty) VALUES (%s, %s, %s)",
-            rows,
+        conn.execute(
+            "INSERT INTO order_items (id, product_id, qty) "
+            "SELECT i, (i % 50) + 1, (i % 7) + 1 "
+            "FROM generate_series(1, 5000000) AS series(i)"
         )
         conn.commit()
 
