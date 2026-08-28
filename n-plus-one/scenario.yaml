@@ -1,0 +1,36 @@
+name: n-plus-one
+title: The Waterfall
+summary: Catalog posts time out under traffic when the table is large.
+brief:
+  problem: |
+    The catalog endpoint is fine with a handful of posts. Under traffic,
+    GET /api/v1/posts hangs and the proxy returns 504. Customers keep
+    hitting /health and /api/v1/posts. Traffic is already on.
+  outcome: |
+    Through the public proxy, GET /health returns 200 and GET /api/v1/posts
+    returns 200 with a JSON list of 100+ posts, each with an author.
+    Latency stays usable under load.
+images:
+  - nginx:alpine
+  - python:3.11-slim
+  - postgres:16-alpine
+  - grafana/k6:latest
+workspace:
+  copy:
+    - app/
+    - nginx/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-n-plus-one
+health:
+  service: api
+ports:
+  - 18082
+verify:
+  base_url: http://127.0.0.1:18082
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
