@@ -1,0 +1,35 @@
+name: jwt-mismatch
+title: Signed In, Shut Out
+summary: Auth login works; the API rejects the same token with 401.
+brief:
+  problem: |
+    Login against the auth service succeeds, but every request to the API
+    with that token returns 401 Unauthorized. Use demo@yanju.dev / demo.
+    Traffic is already on.
+  outcome: |
+    POST /auth/login returns a token. GET /api/v1/me without a token returns
+    401. GET /api/v1/me with the token returns 200 and the demo user's identity.
+images:
+  - nginx:alpine
+  - python:3.11-slim
+  - grafana/k6:latest
+workspace:
+  copy:
+    - app/
+    - keys/jwt.pub
+    - nginx/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-jwt-mismatch
+health:
+  service: api
+ports:
+  - 18087
+verify:
+  base_url: http://127.0.0.1:18087
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
