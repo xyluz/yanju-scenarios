@@ -1,0 +1,33 @@
+name: poison-pill
+title: The Silent Queue
+summary: Registration succeeds, but welcome notifications never arrive.
+brief:
+  problem: |
+    User registration returns 202 but welcome notifications never arrive.
+    Background processing looks stuck. Traffic is already on.
+  outcome: |
+    POST /api/v1/register returns 202. GET /api/v1/notifications shows the
+    welcome for that user within a short wait. The worker stays up.
+images:
+  - python:3.11-slim
+  - rabbitmq:3-management-alpine
+  - redis:7-alpine
+  - grafana/k6:latest
+workspace:
+  copy:
+    - app/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-poison-pill
+health:
+  service: api
+ports:
+  - 18086
+verify:
+  base_url: http://127.0.0.1:18086
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
