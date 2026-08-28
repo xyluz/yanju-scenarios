@@ -23,3 +23,6 @@ scenes:
   - id: jwt-mismatch
     title: Signed In, Shut Out
     summary: Auth login works; the API rejects the same token with 401.
+  - id: copied-config
+    title: The Copied Config
+    summary: The proxy lets health through; listing items and uploads do not.

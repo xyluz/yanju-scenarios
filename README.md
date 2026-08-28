@@ -16,3 +16,4 @@ Point the CLI at a clone with `YANJU_SCENES_DIR` or `YANJU_SCENES_REPO`.
 - **cache-stampede** — The Sixty-Second Spike
 - **poison-pill** — The Silent Queue
 - **jwt-mismatch** — Signed In, Shut Out
+- **copied-config** — The Copied Config

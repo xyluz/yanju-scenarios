@@ -1,0 +1,34 @@
+name: copied-config
+title: The Copied Config
+summary: The proxy lets health through; listing items and uploads do not.
+brief:
+  problem: |
+    Last proxy config came from the wiki. Health through the front door looks
+    fine, but listing items fails and uploads never go through. Customers keep
+    hitting /health, /api/v1/items, and /api/v1/upload. Traffic is already on.
+  outcome: |
+    Through the public proxy, GET /health returns 200, GET /api/v1/items
+    returns 200 with a JSON list, and POST /api/v1/upload accepts a large
+    JSON body with 200. Latency stays usable under load.
+images:
+  - nginx:alpine
+  - python:3.11-slim
+  - grafana/k6:latest
+workspace:
+  copy:
+    - nginx/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-copied-config
+health:
+  service: api
+ports:
+  - 18088
+verify:
+  base_url: http://127.0.0.1:18088
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
