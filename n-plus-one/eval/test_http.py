@@ -37,7 +37,7 @@ def test_posts_returns_authors() -> None:
             assert "name" in item["author"]
 
 
-def test_posts_p95_under_cap() -> None:
+def test_posts_latency_under_cap() -> None:
     samples: list[float] = []
     for _ in range(10):
         started = time.perf_counter()
@@ -46,6 +46,4 @@ def test_posts_p95_under_cap() -> None:
                 samples.append(time.perf_counter() - started)
         except (urllib.error.URLError, TimeoutError):
             samples.append(4.0)
-    samples.sort()
-    p95 = samples[max(int(len(samples) * 0.95) - 1, 0)]
-    assert p95 < 1.5, f"p95 {p95:.3f}s exceeds 1.5s cap"
+    assert max(samples) < 1.5, f"max latency {max(samples):.3f}s exceeds 1.5s cap"
