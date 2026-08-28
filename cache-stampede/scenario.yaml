@@ -1,0 +1,35 @@
+name: cache-stampede
+title: The Sixty-Second Spike
+summary: Catalog latency spikes on a regular cadence while traffic stays on.
+brief:
+  problem: |
+    Postgres CPU pegs on a regular cadence while traffic stays on
+    GET /api/v1/catalog. Latency spikes in waves. Traffic is already on.
+  outcome: |
+    GET /health returns 200. GET /api/v1/catalog returns 200 with the catalog
+    JSON. Latency stays usable even when the cache expires under load.
+images:
+  - nginx:alpine
+  - python:3.11-slim
+  - postgres:16-alpine
+  - redis:7-alpine
+  - grafana/k6:latest
+workspace:
+  copy:
+    - app/
+    - nginx/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-cache-stampede
+health:
+  service: api
+ports:
+  - 18085
+verify:
+  base_url: http://127.0.0.1:18085
+  timeout_sec: 120
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh

@@ -1,0 +1,10 @@
+services:
+  k6:
+    image: grafana/k6:latest
+    command: ["run", "/scripts/load.js"]
+    volumes:
+      - ${YANJU_SCENARIO_DIR}/load/load.js:/scripts/load.js:ro
+    depends_on:
+      nginx:
+        condition: service_started
+    restart: unless-stopped
