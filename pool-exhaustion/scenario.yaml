@@ -1,0 +1,33 @@
+name: pool-exhaustion
+title: Remaining Slots
+summary: The API returns 500s after a burst of concurrent requests.
+brief:
+  problem: |
+    After a burst of traffic, the API starts returning 500. App logs mention
+    database connections. /health still looks fine. Customers keep hitting
+    /api/v1/items. Traffic is already on.
+  outcome: |
+    GET /health returns 200. Concurrent GET /api/v1/items requests return 200
+    with a JSON list. The API stays usable under load.
+images:
+  - python:3.11-slim
+  - postgres:16-alpine
+  - grafana/k6:latest
+workspace:
+  copy:
+    - app/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-pool-exhaustion
+health:
+  service: api
+ports:
+  - 18083
+verify:
+  base_url: http://127.0.0.1:18083
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh

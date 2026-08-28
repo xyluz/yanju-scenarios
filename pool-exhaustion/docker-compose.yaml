@@ -1,0 +1,35 @@
+services:
+  db:
+    build:
+      context: ${YANJU_SCENARIO_DIR}/images/db
+    command: postgres -c max_connections=22
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: yanju
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d yanju"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build: ./app
+    ports:
+      - "18083:8000"
+    environment:
+      DATABASE_URL: postgresql://app:yanju@db:5432/yanju
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
