@@ -1,0 +1,33 @@
+name: broken-playbook
+title: The Playbook That Lied
+summary: Last deploy used Ansible. The proxy is throwing 502s under traffic.
+brief:
+  problem: |
+    Last deploy went out through Ansible. Checkout is throwing 502 Bad Gateway.
+    Customers keep hitting /health and /api/items. Traffic is already on.
+  outcome: |
+    Through the public proxy, GET /health returns 200 and GET /api/items
+    returns 200 with a JSON list. Latency stays usable under load.
+images:
+  - debian:bookworm-slim
+  - python:3.11-slim
+  - grafana/k6:latest
+workspace:
+  copy:
+    - app/
+    - ansible/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-broken-playbook
+health:
+  service: api
+ports:
+  - 18081
+verify:
+  base_url: http://127.0.0.1:18081
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh

@@ -1,0 +1,25 @@
+scenes:
+  - id: broken-proxy
+    title: The 502 Gate
+    summary: Production is returning 502s. Traffic is on. Logs are noisy.
+  - id: broken-playbook
+    title: The Playbook That Lied
+    summary: Last deploy used Ansible. The proxy is throwing 502s under traffic.
+  - id: n-plus-one
+    title: The Waterfall
+    summary: Catalog posts time out under traffic when the table is large.
+  - id: pool-exhaustion
+    title: Remaining Slots
+    summary: The API returns 500s after a burst of concurrent requests.
+  - id: memory-leak
+    title: The Two-Minute Restart
+    summary: The API container dies and restarts in waves while traffic is on.
+  - id: cache-stampede
+    title: The Sixty-Second Spike
+    summary: Catalog latency spikes on a regular cadence while traffic stays on.
+  - id: poison-pill
+    title: The Silent Queue
+    summary: Registration succeeds, but welcome notifications never arrive.
+  - id: jwt-mismatch
+    title: Signed In, Shut Out
+    summary: Auth login works; the API rejects the same token with 401.

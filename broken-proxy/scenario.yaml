@@ -1,0 +1,33 @@
+name: broken-proxy
+title: The 502 Gate
+summary: Production is returning 502s. Traffic is on. Logs are noisy.
+brief:
+  problem: |
+    Checkout is throwing 502 Bad Gateway. Customers keep hitting /health
+    and /api/items. Traffic is already on.
+  outcome: |
+    Through the public proxy, GET /health returns 200 and GET /api/items
+    returns 200 with a JSON list. Latency stays usable under load.
+images:
+  - nginx:alpine
+  - python:3.11-slim
+  - grafana/k6:latest
+workspace:
+  copy:
+    - app/
+    - nginx/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-broken-proxy
+health:
+  service: api
+ports:
+  - 18080
+verify:
+  base_url: http://127.0.0.1:18080
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
