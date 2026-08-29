@@ -1,0 +1,27 @@
+services:
+  config:
+    image: nginx:alpine
+    volumes:
+      - ${YANJU_SCENARIO_DIR}/config/settings.json:/usr/share/nginx/html/settings.json:ro
+  api:
+    build:
+      context: ${YANJU_SCENARIO_DIR}/app
+    ports:
+      - "18100:8000"
+    entrypoint: ["/app/scripts/entrypoint.sh"]
+    volumes:
+      - ./scripts:/app/scripts
+    depends_on:
+      - config
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s

@@ -1,0 +1,32 @@
+name: fake-fetch
+title: The Fake Fetch
+summary: The API is up; settings fail to load.
+brief:
+  problem: |
+    The API is up. Settings fail to load. Customers keep hitting /health and
+    /api/v1/settings. Traffic is already on.
+  outcome: |
+    GET /health returns 200. GET /api/v1/settings returns 200 with the
+    settings JSON. Latency stays usable under load.
+images:
+  - python:3.11-slim
+  - nginx:alpine
+  - grafana/k6:latest
+workspace:
+  copy:
+    - scripts/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-fake-fetch
+health:
+  service: api
+ports:
+  - 18100
+verify:
+  base_url: http://127.0.0.1:18100
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
