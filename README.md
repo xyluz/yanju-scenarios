@@ -19,3 +19,4 @@ Point the CLI at a clone with `YANJU_SCENES_DIR` or `YANJU_SCENES_REPO`.
 - **copied-config** — The Copied Config
 - **front-door** — The Front Door
 - **uneven-pool** — The Uneven Pool
+- **inner-apache** — The Inner Server

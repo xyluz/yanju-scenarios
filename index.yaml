@@ -32,3 +32,6 @@ scenes:
   - id: uneven-pool
     title: The Uneven Pool
     summary: Errors on the work path; traffic is not skewed the way it should be.
+  - id: inner-apache
+    title: The Inner Server
+    summary: The inner app is healthy; the public address does not answer.

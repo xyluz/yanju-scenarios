@@ -1,0 +1,20 @@
+services:
+  apache:
+    build:
+      context: ${YANJU_SCENARIO_DIR}/apache
+    # Inner HTTP server. Listens on 8080 on the compose network. Not published to the host.
+    # Public URL is http://127.0.0.1:18092 — nothing is published yet.
+    expose:
+      - "8080"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "php",
+          "-r",
+          "exit(@file_get_contents('http://127.0.0.1:8080/health')===false?1:0);",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s

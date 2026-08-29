@@ -1,0 +1,35 @@
+name: inner-apache
+title: The Inner Server
+summary: The inner app is healthy; the public address does not answer.
+brief:
+  problem: |
+    The legacy app box is up. Health from inside the network looks fine.
+    Nothing answers on the public address. Uploads and the app pages need
+    to go through a public edge that can accept large bodies. Traffic is
+    already on the inner box.
+  outcome: |
+    Through the public address, GET /health returns 200, the PHP app page
+    returns 200, and POST /upload accepts a large body with 200. Latency
+    stays usable under load.
+images:
+  - nginx:alpine
+  - php:8.3-apache
+  - grafana/k6:latest
+workspace:
+  copy:
+    - nginx/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-inner-apache
+health:
+  service: apache
+ports:
+  - 18092
+verify:
+  base_url: http://127.0.0.1:18092
+  timeout_sec: 90
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
