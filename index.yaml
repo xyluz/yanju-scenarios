@@ -35,3 +35,33 @@ scenes:
   - id: inner-apache
     title: The Inner Server
     summary: The inner app is healthy; the public address does not answer.
+  - id: premature-start
+    title: The Premature Start
+    summary: The API is up; listing items fails from the first request.
+  - id: quiet-pipe
+    title: The Quiet Migration
+    summary: Deploy said the schema ran; the catalog endpoint errors.
+  - id: unexported-env
+    title: The Unexported Env
+    summary: The environment file looks right; the API cannot talk to the database.
+  - id: split-names
+    title: The Split Names
+    summary: Simple upload names show; names with spaces never appear.
+  - id: background-server
+    title: The Bound Address
+    summary: Health from inside the network looks fine; nothing answers on the public address.
+  - id: stale-lock
+    title: The Stale Lock
+    summary: Job submit is accepted; results never show up.
+  - id: expanded-template
+    title: The Expanded Template
+    summary: Health is fine; the status page is missing the public host and the currency.
+  - id: fake-fetch
+    title: The Fake Fetch
+    summary: The API is up; settings fail to load.
+  - id: wrapped-line
+    title: The Wrapped Line
+    summary: The schema never applied; the migrate step looks like it ran.
+  - id: literal-star
+    title: The Literal Star
+    summary: The drop folder has a file; the catalog is empty.

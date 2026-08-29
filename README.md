@@ -20,3 +20,13 @@ Point the CLI at a clone with `YANJU_SCENES_DIR` or `YANJU_SCENES_REPO`.
 - **front-door** — The Front Door
 - **uneven-pool** — The Uneven Pool
 - **inner-apache** — The Inner Server
+- **premature-start** — The Premature Start
+- **quiet-pipe** — The Quiet Migration
+- **unexported-env** — The Unexported Env
+- **split-names** — The Split Names
+- **background-server** — The Bound Address
+- **stale-lock** — The Stale Lock
+- **expanded-template** — The Expanded Template
+- **fake-fetch** — The Fake Fetch
+- **wrapped-line** — The Wrapped Line
+- **literal-star** — The Literal Star
