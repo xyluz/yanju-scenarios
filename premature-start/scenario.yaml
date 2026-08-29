@@ -1,0 +1,33 @@
+name: premature-start
+title: The Premature Start
+summary: The API is up; listing items fails from the first request.
+brief:
+  problem: |
+    The API is up. Listing items fails from the first request. Logs mention
+    the database. Customers keep hitting /health and /api/v1/items. Traffic
+    is already on.
+  outcome: |
+    GET /health returns 200. GET /api/v1/items returns 200 with a JSON list.
+    The API stays usable under load.
+images:
+  - python:3.11-slim
+  - postgres:16-alpine
+  - grafana/k6:latest
+workspace:
+  copy:
+    - scripts/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-premature-start
+health:
+  service: api
+ports:
+  - 18093
+verify:
+  base_url: http://127.0.0.1:18093
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
