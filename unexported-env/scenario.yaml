@@ -1,0 +1,33 @@
+name: unexported-env
+title: The Unexported Env
+summary: The environment file looks right; the API cannot talk to the database.
+brief:
+  problem: |
+    The environment file looks right. The API still cannot talk to the
+    database. Health is fine. Customers keep hitting /health and
+    /api/v1/items. Traffic is already on.
+  outcome: |
+    GET /health returns 200. GET /api/v1/items returns 200 with a JSON list.
+    The API stays usable under load.
+images:
+  - python:3.11-slim
+  - postgres:16-alpine
+  - grafana/k6:latest
+workspace:
+  copy:
+    - scripts/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-unexported-env
+health:
+  service: api
+ports:
+  - 18095
+verify:
+  base_url: http://127.0.0.1:18095
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
