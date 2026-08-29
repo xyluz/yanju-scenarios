@@ -1,0 +1,33 @@
+name: split-names
+title: The Split Names
+summary: Simple upload names show; names with spaces never appear.
+brief:
+  problem: |
+    Uploads with simple names show in the gallery. Names that include spaces
+    never appear. Customers keep hitting /health and /api/v1/uploads. Traffic
+    is already on.
+  outcome: |
+    GET /health returns 200. GET /api/v1/uploads returns 200 with a JSON list
+    that includes names with spaces. POST /api/v1/uploads stores a new file
+    and the list shows it.
+images:
+  - python:3.11-slim
+  - grafana/k6:latest
+workspace:
+  copy:
+    - scripts/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-split-names
+health:
+  service: api
+ports:
+  - 18096
+verify:
+  base_url: http://127.0.0.1:18096
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
