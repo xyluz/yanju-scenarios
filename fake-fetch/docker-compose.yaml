@@ -3,6 +3,19 @@ services:
     image: nginx:alpine
     volumes:
       - ${YANJU_SCENARIO_DIR}/config/settings.json:/usr/share/nginx/html/settings.json:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-q",
+          "-O",
+          "/dev/null",
+          "http://127.0.0.1/settings.json",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
   api:
     build:
       context: ${YANJU_SCENARIO_DIR}/app
@@ -12,7 +25,8 @@ services:
     volumes:
       - ./scripts:/app/scripts
     depends_on:
-      - config
+      config:
+        condition: service_healthy
     healthcheck:
       test:
         [
