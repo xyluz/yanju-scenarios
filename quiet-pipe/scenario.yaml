@@ -1,0 +1,32 @@
+name: quiet-pipe
+title: The Quiet Migration
+summary: Deploy said the schema ran; the catalog endpoint errors.
+brief:
+  problem: |
+    Deploy said the schema ran. Health is fine. The catalog endpoint errors.
+    Customers keep hitting /health and /api/v1/items. Traffic is already on.
+  outcome: |
+    GET /health returns 200. GET /api/v1/items returns 200 with a JSON list.
+    The API stays usable under load.
+images:
+  - python:3.11-slim
+  - postgres:16-alpine
+  - grafana/k6:latest
+workspace:
+  copy:
+    - scripts/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-quiet-pipe
+health:
+  service: api
+ports:
+  - 18094
+verify:
+  base_url: http://127.0.0.1:18094
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
