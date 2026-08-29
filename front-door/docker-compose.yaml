@@ -1,0 +1,40 @@
+services:
+  python:
+    build:
+      context: ${YANJU_SCENARIO_DIR}/python
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+  php:
+    build:
+      context: ${YANJU_SCENARIO_DIR}/php
+    volumes:
+      - ${YANJU_SCENARIO_DIR}/php/public:/var/www/html:ro
+  node:
+    build:
+      context: ${YANJU_SCENARIO_DIR}/node
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "18089:443"
+      - "18090:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/ssl:/etc/nginx/certs:ro
+      - ${YANJU_SCENARIO_DIR}/php/public:/var/www/html:ro
+    depends_on:
+      python:
+        condition: service_healthy
+      php:
+        condition: service_started
+      node:
+        condition: service_started

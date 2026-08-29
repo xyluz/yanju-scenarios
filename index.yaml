@@ -26,3 +26,6 @@ scenes:
   - id: copied-config
     title: The Copied Config
     summary: The proxy lets health through; listing items and uploads do not.
+  - id: front-door
+    title: The Front Door
+    summary: The public front door is not secure; shop, API, and live updates fail through it.

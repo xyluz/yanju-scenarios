@@ -17,3 +17,4 @@ Point the CLI at a clone with `YANJU_SCENES_DIR` or `YANJU_SCENES_REPO`.
 - **poison-pill** — The Silent Queue
 - **jwt-mismatch** — Signed In, Shut Out
 - **copied-config** — The Copied Config
+- **front-door** — The Front Door

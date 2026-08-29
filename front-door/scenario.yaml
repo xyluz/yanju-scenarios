@@ -1,0 +1,39 @@
+name: front-door
+title: The Front Door
+summary: The public front door is not secure; shop, API, and live updates fail through it.
+brief:
+  problem: |
+    The wiki left one proxy in front of the shop, the JSON API, and live
+    updates. Health from inside the network looks fine. Through the public
+    address the homepage, the API, and the live channel all fail, and
+    clients say the front door is not secure. Traffic is already on.
+  outcome: |
+    Through the public front door over a secure connection, the homepage and
+    the PHP page load, the API returns JSON, the live channel stays connected,
+    files that should stay private stay private, and plain HTTP is sent to HTTPS.
+    Response headers show a hardened edge. Latency stays usable under load.
+images:
+  - nginx:alpine
+  - php:8.3-fpm-alpine
+  - python:3.11-slim
+  - node:20-alpine
+  - grafana/k6:latest
+workspace:
+  copy:
+    - nginx/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-front-door
+health:
+  service: python
+ports:
+  - 18089
+  - 18090
+verify:
+  base_url: https://127.0.0.1:18089
+  timeout_sec: 90
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
