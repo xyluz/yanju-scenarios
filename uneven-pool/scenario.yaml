@@ -1,0 +1,35 @@
+name: uneven-pool
+title: The Uneven Pool
+summary: Errors on the work path; traffic is not skewed the way it should be.
+brief:
+  problem: |
+    Three app boxes sit behind one proxy. Errors show up under ordinary
+    traffic, and the extra capacity we wanted on the first box is not
+    showing. Health from inside the network looks fine. Traffic is already
+    on.
+  outcome: |
+    Through the public proxy, GET /health returns 200, GET /api/v1/work
+    mostly succeeds, successful work comes more from the first box than
+    the second, and latency stays usable under load.
+images:
+  - nginx:alpine
+  - python:3.11-slim
+  - grafana/k6:latest
+workspace:
+  copy:
+    - nginx/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-uneven-pool
+health:
+  service: api-a
+ports:
+  - 18091
+verify:
+  base_url: http://127.0.0.1:18091
+  timeout_sec: 90
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh

@@ -29,3 +29,6 @@ scenes:
   - id: front-door
     title: The Front Door
     summary: The public front door is not secure; shop, API, and live updates fail through it.
+  - id: uneven-pool
+    title: The Uneven Pool
+    summary: Errors on the work path; traffic is not skewed the way it should be.
