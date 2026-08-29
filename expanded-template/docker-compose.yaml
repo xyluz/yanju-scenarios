@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: ${YANJU_SCENARIO_DIR}/app
+    ports:
+      - "18099:8000"
+    environment:
+      PUBLIC_HOST: api.example.test
+    entrypoint: ["/app/scripts/entrypoint.sh"]
+    volumes:
+      - ./scripts:/app/scripts
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s

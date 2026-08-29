@@ -1,0 +1,32 @@
+name: expanded-template
+title: The Expanded Template
+summary: Health is fine; the status page is missing the public host and the currency.
+brief:
+  problem: |
+    Health is fine. The status page is missing the public host and the
+    currency. Customers keep hitting /health and /api/v1/status. Traffic is
+    already on.
+  outcome: |
+    GET /health returns 200. GET /api/v1/status returns 200 with the public
+    host and currency the app is supposed to advertise.
+images:
+  - python:3.11-slim
+  - grafana/k6:latest
+workspace:
+  copy:
+    - scripts/
+    - docker-compose.yaml
+compose:
+  file: docker-compose.yaml
+  project: yanju-expanded-template
+health:
+  service: api
+ports:
+  - 18099
+verify:
+  base_url: http://127.0.0.1:18099
+  timeout_sec: 60
+chaos:
+  command:
+    - sh
+    - chaos/inject.sh
