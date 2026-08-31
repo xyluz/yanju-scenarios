@@ -17,6 +17,7 @@ from sqlalchemy.orm import (
 DATABASE_URL = os.environ["DATABASE_URL"]
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=True)
+SEED_COUNT = 20_000
 
 
 class Base(DeclarativeBase):
@@ -44,9 +45,10 @@ def seed() -> None:
         count = session.scalar(select(func.count()).select_from(Post)) or 0
         if count:
             return
-        for i in range(1, 151):
-            session.add(Author(id=i, name=f"Author {i}"))
-            session.add(Post(id=i, title=f"Post {i}", author_id=i))
+        session.add_all(
+            [Author(id=i, name=f"Author {i}") for i in range(1, SEED_COUNT + 1)]
+            + [Post(id=i, title=f"Post {i}", author_id=i) for i in range(1, SEED_COUNT + 1)]
+        )
         session.commit()
 
 
