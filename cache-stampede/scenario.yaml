@@ -33,3 +33,11 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18085/health
+  - for i in $(seq 30); do curl -s -o /dev/null -w "%{time_total}s\n" http://localhost:18085/api/v1/catalog; sleep 5; done
+  hints:
+  - The slow spikes come on a timer. Time the catalog request every few seconds for a couple of minutes.
+  - The app saves the catalog for a fixed period. See what happens when many requests arrive just after that period ends, and how long one rebuild takes.
+  - When a cached value expires, every waiting request rebuilds it at once. Let one request rebuild while the others get the previous value, or refresh before it expires.

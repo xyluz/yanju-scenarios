@@ -31,3 +31,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18083/api/v1/items
+  - for i in $(seq 40); do curl -s -o /dev/null -w "%{http_code}\n" http://localhost:18083/api/v1/items & done; wait
+  - yanju logs --no-follow
+  hints:
+  - The error shows when requests arrive together. Read the api logs during a burst.
+  - Compare how many database connections the app may open with how many the database accepts. See docker-compose.yaml and app/main.py.
+  - A connection pool must stay within the database's limit, leaving the slots the server reserves, and every request must give its connection back, including on errors.

@@ -29,3 +29,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18084/api/v1/items
+  - head -c 204800 /dev/zero | curl -i -X POST --data-binary @- http://localhost:18084/api/v1/track
+  - "for i in $(seq 10); do docker ps --filter name=yanju-memory-leak-api --format '{{.Status}}'; sleep 30; done"
+  hints:
+  - The container restarts rather than returning an error. Watch yanju status while traffic runs.
+  - Memory only goes up. The container has a limit in docker-compose.yaml. Find what the app keeps after each request.
+  - Data held in a process-wide list is never freed. Bound what you keep, or do not keep it in memory. Raising the limit only delays the crash.

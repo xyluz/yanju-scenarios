@@ -33,3 +33,11 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - 'curl -i -X POST http://localhost:18087/auth/login -H ''Content-Type: application/json'' -d ''{"email":"demo@yanju.dev","password":"demo"}'''
+  - 'curl -i http://localhost:18087/api/v1/me -H "Authorization: Bearer PASTE_TOKEN_HERE"'
+  hints:
+  - Login works, so start with the service that rejects the token.
+  - The token is signed by one service and checked by another. Compare the file the api checks it with against what the auth container holds in /keys.
+  - A token signed with one private key is only accepted by its matching public key. Give the api the one that belongs to the auth service.

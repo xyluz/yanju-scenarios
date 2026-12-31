@@ -29,3 +29,11 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18102/api/v1/orders
+  - docker exec yanju-literal-star-api-1 ls /data/drop
+  hints:
+  - The drop folder has a file but the list is empty. Look at the script that imports it.
+  - Compare the pattern in scripts/import-orders.sh with the exact name of the file.
+  - Shell patterns are case-sensitive, and a pattern that matches nothing stays as the literal text.

@@ -9,7 +9,7 @@ services:
   rabbitmq:
     image: rabbitmq:3-management-alpine
     healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      test: ["CMD", "nc", "-z", "127.0.0.1", "5672"]
       interval: 5s
       timeout: 5s
       retries: 15

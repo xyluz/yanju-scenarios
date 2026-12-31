@@ -31,3 +31,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18081/health
+  - curl -i http://localhost:18081/api/items
+  - yanju logs --no-follow
+  hints:
+  - The proxy config was not copied by hand. Find where the last deploy got it from.
+  - The template under ansible/templates becomes the live config. Compare its upstream address with the service names in docker-compose.yaml.
+  - Inside a container, 127.0.0.1 is that container. Fix the template, then let the playbook render it again.

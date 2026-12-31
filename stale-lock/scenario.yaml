@@ -31,3 +31,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - 'curl -i -X POST http://localhost:18098/api/v1/jobs -H ''Content-Type: application/json'' -d ''{"id":"job-1"}'''
+  - curl -i "http://localhost:18098/api/v1/jobs?id=job-1"
+  - yanju status
+  hints:
+  - Jobs are accepted, so look at what should process them. yanju status shows whether it stays up.
+  - Read the worker's log and then scripts/worker.sh. Ask what it believes is already running.
+  - A PID file left behind by a dead process blocks new ones. Check that the process it names is alive before trusting the file.

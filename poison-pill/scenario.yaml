@@ -31,3 +31,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - 'curl -i -X POST http://localhost:18086/api/v1/register -H ''Content-Type: application/json'' -d ''{"email":"me@example.test"}'''
+  - curl -i "http://localhost:18086/api/v1/notifications?email=me@example.test"
+  - yanju status
+  hints:
+  - Registration only places a message on a queue. Check whether the process that reads the queue is staying up.
+  - Read the worker's log with yanju logs. Look at what it was reading just before it stopped.
+  - 'One message the worker cannot read comes back forever. Handle bad messages: reject them without requeueing, or move them aside.'

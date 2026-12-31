@@ -1,11 +1,10 @@
 name: expanded-template
 title: The Expanded Template
-summary: Health is fine; the status page is missing the public host and the currency.
+summary: Health is fine; the status page is missing the currency.
 brief:
   problem: |
-    Health is fine. The status page is missing the public host and the
-    currency. Customers keep hitting /health and /api/v1/status. Traffic is
-    already on.
+    Health is fine. The status page is missing the currency. Customers keep
+    hitting /health and /api/v1/status. Traffic is already on.
   outcome: |
     GET /health returns 200. GET /api/v1/status returns 200 with the public
     host and currency the app is supposed to advertise.
@@ -30,3 +29,11 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18099/health
+  - curl -i http://localhost:18099/api/v1/status
+  hints:
+  - Compare the status response with the settings the app should advertise. Then find what writes that response.
+  - Read how scripts/entrypoint.sh builds the file. Look at each $ name and what the shell puts there.
+  - In an unquoted here-document the shell expands every $name, and an unset one becomes empty. Make sure the value you want is literal or defined.

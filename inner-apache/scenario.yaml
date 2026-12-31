@@ -33,3 +33,11 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18092/health
+  - yanju status
+  hints:
+  - The app is running, so find out what, if anything, listens on the public port.
+  - docker-compose.yaml has the inner server only. nginx/nginx.conf is a starting point that nothing runs yet.
+  - 'You need an edge service: a published port, a proxy to the inner server by service name, and the forwarding and size settings a proxy needs.'

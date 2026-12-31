@@ -30,3 +30,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18100/health
+  - curl -i http://localhost:18100/api/v1/settings
+  - yanju logs --no-follow
+  hints:
+  - The app starts, then fails when asked for settings. Look at the file it reads and where that file comes from.
+  - Read scripts/fetch-settings.sh. Check what the config server really answered, not only whether the command finished.
+  - By default curl treats an HTTP error page as success. Make it fail on error statuses, and check you are asking for a file that exists.
