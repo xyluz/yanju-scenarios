@@ -2,66 +2,132 @@ scenes:
   - id: broken-proxy
     title: The 502 Gate
     summary: Production is returning 502s. Traffic is on. Logs are noisy.
+    difficulty: beginner
+    minutes: 20
+    topics: [nginx, compose]
   - id: broken-playbook
     title: The Playbook That Lied
     summary: Last deploy used Ansible. The proxy is throwing 502s under traffic.
+    difficulty: intermediate
+    minutes: 30
+    topics: [ansible, nginx]
   - id: n-plus-one
     title: The Waterfall
     summary: Catalog posts time out under traffic when the table is large.
+    difficulty: intermediate
+    minutes: 30
+    topics: [sql, python]
   - id: pool-exhaustion
     title: Remaining Slots
     summary: The API returns 500s after a burst of concurrent requests.
+    difficulty: intermediate
+    minutes: 30
+    topics: [postgres, python]
   - id: memory-leak
     title: The Two-Minute Restart
     summary: The API container dies and restarts in waves while traffic is on.
+    difficulty: intermediate
+    minutes: 30
+    topics: [python, containers]
   - id: cache-stampede
     title: The Sixty-Second Spike
     summary: Catalog latency spikes on a regular cadence while traffic stays on.
+    difficulty: advanced
+    minutes: 45
+    topics: [redis, postgres, python]
   - id: poison-pill
     title: The Silent Queue
     summary: Registration succeeds, but welcome notifications never arrive.
+    difficulty: intermediate
+    minutes: 30
+    topics: [queues, python]
   - id: jwt-mismatch
     title: Signed In, Shut Out
     summary: Auth login works; the API rejects the same token with 401.
+    difficulty: intermediate
+    minutes: 25
+    topics: [auth, compose]
   - id: copied-config
     title: The Copied Config
     summary: The proxy lets health through; listing items and uploads do not.
+    difficulty: intermediate
+    minutes: 30
+    topics: [nginx]
   - id: front-door
     title: The Front Door
     summary: The public front door is not secure; shop, API, and live updates fail through it.
+    difficulty: advanced
+    minutes: 60
+    topics: [nginx, tls, php, websockets]
   - id: uneven-pool
     title: The Uneven Pool
     summary: Errors on the work path; traffic is not skewed the way it should be.
+    difficulty: intermediate
+    minutes: 30
+    topics: [nginx, load balancing]
   - id: inner-apache
     title: The Inner Server
     summary: The inner app is healthy; the public address does not answer.
+    difficulty: intermediate
+    minutes: 30
+    topics: [nginx, apache, compose]
   - id: premature-start
     title: The Premature Start
     summary: The API is up; listing items fails from the first request.
+    difficulty: beginner
+    minutes: 20
+    topics: [bash, postgres]
   - id: quiet-pipe
     title: The Quiet Migration
     summary: Deploy said the schema ran; the catalog endpoint errors.
+    difficulty: beginner
+    minutes: 20
+    topics: [bash, postgres]
   - id: unexported-env
     title: The Unexported Env
     summary: The environment file looks right; the API cannot talk to the database.
+    difficulty: beginner
+    minutes: 15
+    topics: [bash]
   - id: split-names
     title: The Split Names
-    summary: Simple upload names show; names with spaces never appear.
+    summary: Simple upload names show; names with spaces come out in pieces.
+    difficulty: beginner
+    minutes: 15
+    topics: [bash]
   - id: background-server
     title: The Bound Address
-    summary: Health from inside the network looks fine; nothing answers on the public address.
+    summary: The container reports healthy; nothing answers on the public address.
+    difficulty: beginner
+    minutes: 10
+    topics: [bash, networking]
   - id: stale-lock
     title: The Stale Lock
     summary: Job submit is accepted; results never show up.
+    difficulty: beginner
+    minutes: 20
+    topics: [bash, redis]
   - id: expanded-template
     title: The Expanded Template
-    summary: Health is fine; the status page is missing the public host and the currency.
+    summary: Health is fine; the status page is missing the currency.
+    difficulty: beginner
+    minutes: 15
+    topics: [bash]
   - id: fake-fetch
     title: The Fake Fetch
     summary: The API is up; settings fail to load.
+    difficulty: beginner
+    minutes: 20
+    topics: [bash, http]
   - id: wrapped-line
     title: The Wrapped Line
     summary: The schema never applied; the migrate step looks like it ran.
+    difficulty: intermediate
+    minutes: 20
+    topics: [bash, postgres]
   - id: literal-star
     title: The Literal Star
     summary: The drop folder has a file; the catalog is empty.
+    difficulty: beginner
+    minutes: 15
+    topics: [bash]

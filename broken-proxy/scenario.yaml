@@ -31,3 +31,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18080/health
+  - curl -i http://localhost:18080/api/items
+  - yanju logs --no-follow
+  hints:
+  - Two services run here. Work out which one is sending you the 502.
+  - Read the proxy log next to the address written in nginx/nginx.conf. Ask which container that address belongs to.
+  - Inside a container, 127.0.0.1 means that same container. Services in one Compose project reach each other by service name.

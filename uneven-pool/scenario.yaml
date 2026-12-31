@@ -33,3 +33,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18091/health
+  - for i in $(seq 12); do curl -s -m 3 http://localhost:18091/api/v1/work; echo; done
+  - yanju logs --no-follow
+  hints:
+  - Call the work endpoint many times and note which box answers, and which requests fail.
+  - Read the upstream group and timeouts in nginx/nginx.conf. See what nginx does when one box is slow.
+  - A load balancer needs weights to share unevenly, and failure settings so a bad member is skipped and the request retried on another.

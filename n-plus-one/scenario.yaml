@@ -34,3 +34,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18082/health
+  - curl -s -o /dev/null -w "%{http_code} in %{time_total}s\n" http://localhost:18082/api/v1/posts
+  - yanju logs --no-follow
+  hints:
+  - Health is quick and the posts request is not. Look at the code that builds the posts response.
+  - Count how many database queries one request makes, and how that grows with the number of rows. Look at the proxy's time limit too.
+  - 'This is the N+1 query pattern: one query for the list, then one more per row. Load related rows together, and think about how many posts one response needs.'

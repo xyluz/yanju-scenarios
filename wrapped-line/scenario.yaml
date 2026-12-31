@@ -31,3 +31,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18101/health
+  - curl -i http://localhost:18101/api/v1/items
+  - yanju logs --no-follow
+  hints:
+  - The table is missing although a migrate step runs. Read the startup log from the top.
+  - The log shows an odd error for a script that looks normal. Also check how scripts/entrypoint.sh reacts when that step fails.
+  - Windows line endings put a hidden character on every line, and the start script ignores the failure. Check the file's line endings, not only its text.

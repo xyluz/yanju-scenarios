@@ -1,11 +1,11 @@
 name: background-server
 title: The Bound Address
-summary: Health from inside the network looks fine; nothing answers on the public address.
+summary: The container reports healthy; nothing answers on the public address.
 brief:
   problem: |
-    Health from inside the network looks fine. Nothing answers on the public
-    address. Customers keep hitting /health and /api/v1/items. Traffic is
-    already on.
+    The container reports healthy, but nothing answers on the public address
+    and other containers are refused too. Customers keep hitting /health and
+    /api/v1/items. Traffic is already on.
   outcome: |
     Through the public address, GET /health returns 200 and GET /api/v1/items
     returns 200 with a JSON list. Latency stays usable under load.
@@ -30,3 +30,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18097/health
+  - yanju status
+  - yanju logs --no-follow
+  hints:
+  - Health passes inside the container, so the app runs. Compare that with calling it from your machine.
+  - Look at how scripts/entrypoint.sh starts the server, and which address it listens on.
+  - A server bound to the loopback address only accepts connections from inside its own container. Published ports need it to listen on all interfaces.

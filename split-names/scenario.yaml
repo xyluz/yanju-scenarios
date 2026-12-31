@@ -1,11 +1,11 @@
 name: split-names
 title: The Split Names
-summary: Simple upload names show; names with spaces never appear.
+summary: Simple upload names show; names with spaces come out in pieces.
 brief:
   problem: |
     Uploads with simple names show in the gallery. Names that include spaces
-    never appear. Customers keep hitting /health and /api/v1/uploads. Traffic
-    is already on.
+    come out in pieces. Customers keep hitting /health and /api/v1/uploads.
+    Traffic is already on.
   outcome: |
     GET /health returns 200. GET /api/v1/uploads returns 200 with a JSON list
     that includes names with spaces. POST /api/v1/uploads stores a new file
@@ -31,3 +31,11 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18096/api/v1/uploads
+  - docker exec yanju-split-names-api-1 ls /data/uploads
+  hints:
+  - Compare the files in the uploads folder with what the list returns.
+  - Read scripts/index-uploads.sh and follow what happens to a name with a space in it.
+  - The shell splits unquoted command output on spaces. Loop over the files in a way that keeps each name whole.

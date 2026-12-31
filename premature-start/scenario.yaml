@@ -31,3 +31,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18093/health
+  - curl -i http://localhost:18093/api/v1/items
+  - yanju logs --no-follow
+  hints:
+  - The API starts but every database request fails. Look at what runs before the app does, in scripts/.
+  - Read the script that waits for the database. Check which host it tries, what it does if that never answers, and what it hands to the app.
+  - The database is another container, reached by its service name. A startup check should fail loudly, and should not overwrite the address Compose provided.

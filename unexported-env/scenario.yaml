@@ -31,3 +31,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18095/health
+  - curl -i http://localhost:18095/api/v1/items
+  - yanju logs --no-follow
+  hints:
+  - The environment file looks right, so check what the app process actually received.
+  - Compare what scripts/entrypoint.sh reads with what a child process can see.
+  - Reading a file into the shell sets shell variables only. Child processes see a variable after it is exported.

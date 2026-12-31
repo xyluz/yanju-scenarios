@@ -37,3 +37,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -k -i https://localhost:18089/
+  - curl -k -i https://localhost:18089/api/v1/status
+  - curl -i http://localhost:18090/health
+  hints:
+  - Work through one promise at a time, starting with HTTPS. Certificate files are already in nginx/ssl.
+  - Each backend speaks its own way. PHP-FPM does not speak HTTP, the live channel needs an upgrade, and the apps check which host and scheme the visitor used.
+  - You need a TLS server with an HTTP redirect, FastCGI for PHP, static files from the web root with dotfiles denied, WebSocket upgrade headers, forwarded Host and scheme, and security headers.

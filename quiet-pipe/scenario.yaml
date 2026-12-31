@@ -30,3 +30,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18094/health
+  - curl -i http://localhost:18094/api/v1/items
+  - yanju logs --no-follow
+  hints:
+  - The catalog needs a table. Check whether it was ever created; the startup log will tell you.
+  - Read scripts/migrate.sh. Ask which machine it connects to, and whether a failed step would stop the script.
+  - In a shell pipeline only the last command's status counts unless you ask otherwise, so a failure can pass silently. The database is reached by its service name.

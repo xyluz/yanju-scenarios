@@ -32,3 +32,12 @@ chaos:
   command:
     - sh
     - chaos/inject.sh
+guide:
+  try:
+  - curl -i http://localhost:18088/health
+  - curl -i http://localhost:18088/api/v1/items
+  - head -c 102400 /dev/zero | curl -i -X POST --data-binary @- http://localhost:18088/api/v1/upload
+  hints:
+  - Health works through the proxy and other requests do not, so compare how nginx treats each path.
+  - Look at the path and headers the app actually receives, and at what happens to a large body. yanju logs shows both sides.
+  - In nginx, a trailing slash on proxy_pass replaces the matched prefix. The Host header defaults to the upstream name, and request bodies have a size limit.
